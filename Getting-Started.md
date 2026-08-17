@@ -3,7 +3,7 @@
 <!-- status:start -->
 
 > **Project status: M3 — Triage agent & replay mode.**
-> 3 of 11 milestones complete.
+> 4 of 11 milestones complete.
 > Current exit criterion: the triage agent beats the baseline on joint accuracy by a margin that survives its confidence interval — or the finding that it does not is documented in the README. Either way, `npm run demo` runs the classifier end to end with no API key.
 >
 > Progress is tracked as [milestones](https://github.com/AKogut/ai-flaky-test-triage/milestones), not dates.
@@ -40,7 +40,7 @@ npm run typecheck
 ### What does not, and why it is described anyway
 
 ```bash
-npm run demo          # 🚧 M3 · #39
+npm run demo          # writes report.md
 ```
 
 The intent: run the entire pipeline — flakiness analysis, triage, root cause, fix suggestion,
@@ -82,7 +82,7 @@ suspicious outcome.
 ```bash
 cp .env.example .env
 # add ANTHROPIC_API_KEY
-npm test          # 🚧 M5 · #50 — runs the suite, writes results.json
+npm test          # runs the suite, writes results.json and results-unit.json
 npm run analyze   # 🚧 M8 · #71 — flakemetry + agents, writes report.md
 ```
 
@@ -90,10 +90,14 @@ npm run analyze   # 🚧 M8 · #71 — flakemetry + agents, writes report.md
 input the pipeline exists to interpret. See [Architecture Overview](Architecture-Overview) for what
 happens to their output.
 
+**The end-to-end run does not retry.** The conventional setting is `retries: 2`, and it would erase
+the intermittency this project consumes before anything downstream could see it. Retries are
+available for a specific investigation — `SENTRA_E2E_RETRIES=3 npm run test:e2e` — and never in CI.
+
 ## Running the demo application
 
 ```bash
-npm run dev        # 🚧 M4 · #48
+npm run dev        # API on :3001, client on :5173
 ```
 
 TaskFlow is a small task board: create, edit, delete, complete, filter, drag-to-reorder. It exists
@@ -103,7 +107,7 @@ product, and it is deliberately not good software.
 To reproduce a specific race:
 
 ```bash
-SENTRA_CHAOS=<seed> npm run dev   # 🚧 M4 · #47
+SENTRA_CHAOS=284549 npm run dev       # reproduces the reorder race
 ```
 
 Seeded latency injection makes a particular interleaving reproducible, which is how the
@@ -113,7 +117,8 @@ optimistic-update race is captured for the dataset rather than waited for.
 
 | File                       | Written by                  | Committed?                                |
 | -------------------------- | --------------------------- | ----------------------------------------- |
-| `results.json`             | the test run                | no                                        |
+| `results.json`             | `npm run test:e2e`          | no                                        |
+| `results-unit.json`        | `npm run test:unit`         | no                                        |
 | `analysis.json`            | `flakemetry:analyze`        | no                                        |
 | `report.md`                | `agents:analyze`            | no                                        |
 | `otel-spans.json`          | the agents' instrumentation | no                                        |
