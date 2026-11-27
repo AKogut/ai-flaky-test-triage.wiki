@@ -1,5 +1,9 @@
 # Getting Started
 
+> The short version is the README's
+> [Quickstart](https://github.com/AKogut/ai-flaky-test-triage/blob/main/README.md#quickstart).
+> Repository: [AKogut/ai-flaky-test-triage](https://github.com/AKogut/ai-flaky-test-triage).
+
 <!-- status:start -->
 
 > **Project status: M3 — Triage agent & replay mode.**
@@ -14,7 +18,7 @@
 
 ## Requirements
 
-Node ≥ 22.13. Nothing else. No Docker, no database, and no API key for anything that works today.
+Node ≥ 24.15. Nothing else. No Docker, no database, and no API key for anything that works today.
 
 ## Clone and run
 
